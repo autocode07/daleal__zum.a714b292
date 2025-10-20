@@ -25,7 +25,6 @@ def reduce_arguments(
         raise MissingEndpointParamsError(
             "Invalid amount of arguments passed to the command."
         )
-    casted_params = [cast_parameter(*x) for x in zip(keys, arguments)]
     return (
         # The next line is equivalent to `{**param for param in casted_params}`
         {key: value for param in casted_params for key, value in param.items()},
