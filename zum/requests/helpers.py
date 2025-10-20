@@ -45,12 +45,6 @@ def cast_parameter(
         return {definition: value}
     if "type" not in definition:
         return {definition["name"]: value}
-    try:
-        return {definition["name"]: cast_value(value, definition["type"])}
-    except ValueError:
-        raise InvalidBodyParameterTypeError(  # pylint: disable=W0707
-            f"Parameter '{value}' can't be casted to '{definition['type']}'"
-        )
 
 
 def cast_value(value: str, casting_type: str) -> Any:
